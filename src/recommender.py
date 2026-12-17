@@ -85,10 +85,10 @@ class Recommender:
 
     def _parse_categories(self, val: Any) -> List[str]:
         """Parses categories array or string into clean string list."""
+        if isinstance(val, (list, tuple, np.ndarray)):
+            return [str(c).strip() for c in val if pd.notna(c) and str(c).strip()]
         if val is None or pd.isna(val):
             return ["Appliances"]
-        if isinstance(val, (list, tuple)):
-            return [str(c).strip() for c in val if c]
         # Extract quoted segments
         cats = re.findall(r"'([^']+)'", str(val))
         return cats if cats else ["Appliances"]

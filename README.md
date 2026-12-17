@@ -155,3 +155,9 @@ pytest tests/ -v
 Uses the **McAuley-Lab Amazon Reviews 2023** Appliance metadata dataset:
 - Hou, Y., Li, J., He, Z., Yan, A., Chen, X., & McAuley, J. (2024). *Bridging Language and Items for Retrieval and Recommendation.*
 - Hugging Face: [McAuley-Lab/Amazon-Reviews-2023](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023)
+
+## Streamlit portfolio demo
+
+Run `streamlit run demo/app.py` from the project root. The demo loads the recommender directly and shares one cached model across sessions. Its compact catalog contains the display fields for every trained product in the original row order.
+
+For Community Cloud, select `demo/app.py` as the entrypoint and Python 3.12. Publish `demo/catalog.parquet` and the three matching files in `artifacts/models/` together with the source. The demo dependencies are in `demo/requirements.txt`.
